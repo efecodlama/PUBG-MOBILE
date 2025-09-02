@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PUBG Mobile Etkinlikleri — Tüm Özellikler</title>
+<meta name="description" content="PUBG Mobile fan sitesi — etkinlik kartları, slider, takvim, tema değiştirici, geri sayım, blog ve yorumlar.">
+<style>
+:root{
+  --bg:#0b0f17; --surface:#11151b; --muted:#9aa4b2; --txt:#eef2f7;
+  --accent:#f5c84a; --accent-2:#ff7a18; --accent-3:#00d4ff;
+  --card-radius:14px; --gap:18px;
+  --glass: rgba(255,255,255,0.03);
+  --transition: 280ms cubic-bezier(.2,.9,.3,1);
+}
+body.theme-light{
+  --bg:#f6f7fb; --surface:#ffffff; --muted:#546077; --txt:#0b1220;
+  --glass: rgba(2,6,23,0.03);
+}
+body[data-accent="gold"]{ --accent: #f5c84a; --accent-shadow: rgba(245,200,74,0.12);}
+body[data-accent="orange"]{ --accent: #ff7a18; --accent-shadow: rgba(255,122,24,0.12);}
+body[data-accent="blue"]{ --accent: #00d4ff; --accent-shadow: rgba(0,212,255,0.10);}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, "Segoe UI", Arial, sans-serif;background:var(--bg);color:var(--txt);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:28px auto;padding:20px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;font-weight:800;color:var(--txt);box-shadow:0 8px 30px var(--accent-shadow);}
+.title{font-weight:800;font-size:16px;letter-spacing:0.6px}
+nav{display:flex;gap:10px;align-items:center}
+nav a{font-weight:600;color:var(--muted);padding:8px 10px;border-radius:10px;transition:var(--transition)}
+nav a:hover{background:var(--glass);color:var(--accent)}
+.controls{display:flex;gap:10px;align-items:center}
+.toggle{background:linear-gradient(180deg,var(--glass),transparent);padding:6px;border-radius:999px;display:flex;gap:6px;align-items:center;border:1px solid rgba(255,255,255,0.02)}
+.btn{background:var(--accent);color:var(--txt);padding:8px 12px;border-radius:10px;border:0;font-weight:800;cursor:pointer;box-shadow:0 8px 24px var(--accent-shadow);}
+.icon-btn{background:transparent;border:0;padding:8px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.small{font-size:13px;padding:6px 10px}
+.hero{display:grid;grid-template-columns:1fr 380px;gap:20px;padding:28px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);align-items:center;box-shadow:0 8px 40px rgba(0,0,0,0.35);}
+.hero h1{margin:0;font-size:28px;color:var(--accent);text-shadow:0 4px 18px rgba(0,0,0,0.4)}
+.hero p{margin:12px 0;color:var(--muted);line-height:1.45}
+.hero .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hero .card{padding:14px;background:var(--surface);border-radius:12px}
+.sections{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.section{background:var(--surface);padding:16px;border-radius:14px;box-shadow:0 8px 28px rgba(0,0,0,0.35)}
+.section h2{margin:0 0 12px 0;color:var(--accent);font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.event-card{position:relative;border-radius:12px;overflow:hidden;cursor:pointer;transition:var(--transition);background:#0f1726}
+.event-card img{width:100%;height:150px;object-fit:cover;display:block;filter:contrast(0.95) saturate(1.05)}
+.event-body{padding:12px;background:linear-gradient(180deg,transparent,var(--surface))}
+.event-title{font-weight:800;margin:0 0 6px 0}
+.event-meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.event-cta{display:flex;gap:8px}
+.pill{padding:6px 8px;border-radius:999px;background:rgba(255,255,255,0.03);font-weight:700;font-size:13px;color:var(--muted)}
+.event-card:hover{transform:translateY(-8px);box-shadow:0 18px 50px var(--accent-shadow)}
+.calendar-wrap{overflow:auto}
+table.calendar{width:100%;border-collapse:collapse;background:transparent}
+table.calendar th, table.calendar td{padding:8px;border:1px solid rgba(255,255,255,0.03);text-align:center;font-size:13px}
+table.calendar th{background:rgba(255,255,255,0.02);color:var(--muted)}
+.evt{display:block;padding:6px 8px;border-radius:8px;margin-top:6px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#081018;font-weight:800;font-size:12px}
+.side{display:flex;flex-direction:column;gap:12px}
+.card-control{padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent)}
+label{display:block;font-size:13px;margin-bottom:6px;color:var(--muted)}
+.input, .select, .textarea{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--txt);outline:none;font-size:14px}
+.accent-picker{display:flex;gap:8px}
+.accent-swatch{width:36px;height:36px;border-radius:8px;cursor:pointer;border:2px solid transparent;box-shadow:0 6px 18px rgba(0,0,0,0.4)}
+.accent-swatch.active{outline:3px solid rgba(255,255,255,0.06);transform:scale(1.04)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80;padding:20px}
+.modal.show{display:flex}
+.modal-card{width:100%;max-width:760px;background:var(--surface);padding:18px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.close-btn{background:transparent;border:0;color:var(--muted);cursor:pointer;font-weight:800;padding:6px 8px;border-radius:8px}
+.slider{display:flex;overflow-x:auto;gap:12px;scroll-behavior:smooth;padding:10px 0}
+.slider::-webkit-scrollbar{display:none}
+.slider-card{flex:0 0 300px;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,0.35);transition:var(--transition);cursor:pointer}
+.slider-card img{width:100%;height:150px;object-fit:cover;display:block}
+.slider-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px var(--accent-shadow)}
+.comments{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.comment{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);font-size:13px;color:var(--muted)}
+.comment input{width:100%;padding:6px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--txt)}
+.fade-in{animation:fadeIn 420ms both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:980px){.hero{grid-template-columns:1fr;border-radius:12px}.sections{grid-template-columns:1fr}.wrap{padding:14px}}
+@media(max-width:480px){.slider-card{flex:0 0 240px}}
+</style>
+</head>
+<body class="theme-dark" data-accent="gold">
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="logo">PUBG</div>
+    <div class="title">PUBG Mobile Etkinlikleri</div>
+  </div>
+  <nav>
+    <a href="#etkinlikler">Etkinlikler</a>
+    <a href="#takvim">Takvim</a>
+    <a href="#haberler">Haberler</a>
+  </nav>
+  <div class="controls">
+    <button class="btn" id="themeToggle">Karanlık/Aydınlık</button>
+    <div class="accent-picker">
+      <div class="accent-swatch active" data-color="gold" style="background:#f5c84a"></div>
+      <div class="accent-swatch" data-color="orange" style="background:#ff7a18"></div>
+      <div class="accent-swatch" data-color="blue" style="background:#00d4ff"></div>
+    </div>
+  </div>
+</header>
+
+<!-- Slider -->
+<section class="hero">
+  <div>
+    <h1>Yaklaşan Etkinlikler</h1>
+    <p>En önemli PUBG Mobile etkinliklerini kaçırma! Kartlara tıklayarak detayları görebilirsin.</p>
+    <div class="hero-actions slider" id="slider">
+      <div class="slider-card" data-title="Sezon 20 Başlıyor" data-date="2025-09-05" data-desc="Yeni sezon PUBG Mobile geliyor. Özel ödüller seni bekliyor." data-rewards="Yeni silah kaplaması, 200 UC" onclick="openModal(this)">
+        <img src="https://i.imgur.com/zA4vOqC.jpg" alt="">
+        <div class="event-body">
+          <h3 class="event-title">Sezon 20 Başlıyor</h3>
+          <span class="pill">Geri sayım: <span class="countdown" data-date="2025-09-05T00:00:00"></span></span>
+        </div>
+      </div>
+      <div class="slider-card" data-title="Yeni Harita Etkinliği" data-date="2025-09-10" data-desc="Erangel haritasında özel görevler ve ödüller." data-rewards="M416 kaplaması, 100 UC" onclick="openModal(this)">
+        <img src="https://i.imgur.com/f2Rr6Rp.jpg" alt="">
+        <div class="event-body">
+          <h3 class="event-title">Yeni Harita Etkinliği</h3>
+          <span class="pill">Geri sayım: <span class="countdown" data-date="2025-09-10T00:00:00"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sections">
+  <!-- Etkinlikler -->
+  <section class="section" id="etkinlikler">
+    <h2>Etkinlikler</h2>
+    <input type="text" placeholder="Etkinlik ara..." id="searchInput" class="input">
+    <div class="grid" id="eventsGrid">
+      <!-- Event Card Örnekleri -->
+      <div class="event-card" data-title="Zombi Modu Etkinliği" data-category="mod" data-date="2025-09-07" onclick="openModal(this)">
+        <img src="https://i.imgur.com/3q7g1vh.jpg" alt="">
+        <div class="event-body">
+          <h3 class="event-title">Zombi Modu Etkinliği</h3>
+          <div class="event-meta">07 Eylül 2025</div>
+          <div class="event-cta">
+            <span class="pill">Zombi</span>
+            <span class="pill">Yeni Ödüller</span>
+          </div>
+        </div>
+      </div>
+      <div class="event-card" data-title="Silah Kaplaması Etkinliği" data-category="silah" data-date="2025-09-08" onclick="openModal(this)">
+        <img src="https://i.imgur.com/7e1Oq0a.jpg" alt="">
+        <div class="event-body">
+          <h3 class="event-title">Silah Kaplaması Etkinliği</h3>
+          <div class="event-meta">08 Eylül 2025</div>
+          <div class="event-cta">
+            <span class="pill">Silah</span>
+            <span class="pill">Kaplama</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Takvim -->
+  <aside class="side" id="takvim">
+    <div class="card-control calendar-wrap">
+      <h2>Etkinlik Takvimi</h2>
+      <table class="calendar">
+        <thead>
+          <tr><th>Pzt</th><th>Sal</th><th>Çar</th><th>Per</th><th>Cum</th><th>Cmt</th><th>Paz</th></tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td class="evt">Sezon 20</td><td>6</td></tr>
+          <tr><td class="evt">Zombi Modu</td><td>8</td><td>9</td><td class="evt">Yeni Harita</td><td>11</td><td>12</td><td>13</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Blog / Haberler -->
+    <div class="card-control" id="haberler">
+      <h2>Haberler / Blog</h2>
+      <div class="grid">
+        <div class="event-card" data-title="Sezon Güncellemesi" data-desc="Sezon 20 güncellemesi hakkında bilgiler." data-rewards="Yeni ödüller" onclick="openModal(this)">
+          <img src="https://i.imgur.com/91OQ2uZ.jpg" alt="">
+          <div class="event-body">
+            <h3 class="event-title">Sezon Güncellemesi</h3>
+            <div class="event-meta">05 Eylül 2025</div>
+          </div>
+        </div>
+        <div class="event-card" data-title="Yeni Skinler" data-desc="Silah ve karakter skinleri." data-rewards="Özel skinler" onclick="openModal(this)">
+          <img src="https://i.imgur.com/Mt7xP8f.jpg" alt="">
+          <div class="event-body">
+            <h3 class="event-title">Yeni Skinler</h3>
+            <div class="event-meta">06 Eylül 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Yorumlar -->
+    <div class="card-control">
+      <h2>Kullanıcı Yorumları</h2>
+      <div class="comments" id="comments">
+        <div class="comment">Ali: Bu sezon süpermiş!</div>
+      </div>
+      <input type="text" id="commentInput" placeholder="Yorum ekle..." class="input" onkeydown="if(event.key==='Enter'){addComment()}">
+    </div>
+  </aside>
+</div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-card fade-in">
+    <div class="modal-head">
+      <h3 id="modalTitle">Etkinlik Başlığı</h3>
+      <button class="close-btn" onclick="closeModal()">X</button>
+    </div>
+    <p id="modalDesc">Etkinlik açıklaması...</p>
+    <p><strong>Ödüller:</strong> <span id="modalRewards"></span></p>
+    <p><strong>Geri Sayım:</strong> <span id="modalCountdown"></span></p>
+  </div>
+</div>
+
+<script>
+// Tema Toggle
+const body = document.body;
+document.getElementById('themeToggle').onclick = () => body.classList.toggle('theme-light');
+
+// Renk seçimi
+document.querySelectorAll('.accent-swatch').forEach(s => {
+  s.onclick = () => {
+    document.querySelectorAll('.accent-swatch').forEach(x => x.classList.remove('active'));
+    s.classList.add('active');
+    body.setAttribute('data-accent', s.dataset.color);
+  }
+});
+
+// Modal
+const modal = document.getElementById('modal');
+const modalTitle = document.getElementById('modalTitle');
+const modalDesc = document.getElementById('modalDesc');
+const modalRewards = document.getElementById('modalRewards');
+const modalCountdown = document.getElementById('modalCountdown');
+function openModal(el){
+  modal.classList.add('show');
+  modalTitle.textContent = el.dataset.title || "Etkinlik Başlığı";
+  modalDesc.textContent = el.dataset.desc || "Açıklama yok.";
+  modalRewards.textContent = el.dataset.rewards || "Ödül yok.";
+  if(el.dataset.date){
+    modalCountdown.textContent = getCountdown(new Date(el.dataset.date));
+  } else modalCountdown.textContent = "-";
+}
+function closeModal(){ modal.classList.remove('show') }
+
+// Countdown
+function getCountdown(target){
+  const now = new Date();
+  const diff = new Date(target)-now;
+  if(diff<=0) return "Başladı!";
+  const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60;
+  return `${d}g ${h}s ${m}dk`;
+}
+function updateCountdowns(){
+  document.querySelectorAll('.countdown').forEach(c=>{
+    const t = new Date(c.dataset.date);
+    c.textContent = getCountdown(t);
+  });
+}
+setInterval(updateCountdowns,60000);
+updateCountdowns();
+
+// Event Search
+const searchInput = document.getElementById('searchInput');
+searchInput.oninput = ()=> {
+  const val = searchInput.value.toLowerCase();
+  document.querySelectorAll('#eventsGrid .event-card').forEach(c=>{
+    const t=c.dataset.title.toLowerCase();
+    c.style.display = t.includes(val)?'block':'none';
+  });
+}
+
+// Yorum ekleme
+function addComment(){
+  const val = document.getElementById('commentInput').value.trim();
+  if(!val) return;
+  const div = document.createElement('div'); div.className='comment'; div.textContent=val;
+  document.getElementById('comments').appendChild(div);
+  document.getElementById('commentInput').value='';
+}
+</script>
+</body>
+</html>
